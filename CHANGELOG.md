@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Relax Pi peer dependency ranges to `*` so the extension keeps loading across Pi version upgrades without pinned peer requirements.
+
 ## 0.2.1
 
 - Support a same-run save followed by restoration of the same snapshot; cancel the dependent restore if saving fails.
