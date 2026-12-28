@@ -371,12 +371,12 @@ export function registerSnapshotTools(
     name: "snapshot_save",
     label: "Save Snapshot",
     description:
-      "Queue a save of the active Pi session path as a named snapshot after the current agent run settles. Requires user authorization via /snapshot agent save allow.",
+      "Queue saving this session as a named snapshot after the turn settles (needs /snapshot agent save allow).",
     parameters: Type.Object({
       name: Type.String({ description: "Snapshot name" }),
       force: Type.Optional(
         Type.Boolean({
-          description: "Replace an existing snapshot with this name",
+          description: "Overwrite existing",
         }),
       ),
     }),
@@ -415,12 +415,12 @@ export function registerSnapshotTools(
     name: "snapshot_restore",
     label: "Restore Snapshot",
     description:
-      "Queue restoration of a named Pi session snapshot after the current agent run settles, optionally submitting one literal prompt after the fork. Requires user authorization via /snapshot agent restore allow.",
+      "Queue restoring a named snapshot after the turn settles, optionally sending a prompt (needs /snapshot agent restore allow).",
     parameters: Type.Object({
       name: Type.String({ description: "Snapshot name" }),
       prompt: Type.Optional(
         Type.String({
-          description: "Optional literal prompt to submit after restoration",
+          description: "Optional post-restore prompt",
         }),
       ),
     }),
