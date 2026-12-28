@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- Trim snapshot tool and parameter descriptions to reduce injected prompt size.
+
 ## 0.2.2
 
 - Relax Pi peer dependency ranges to `*` so the extension keeps loading across Pi version upgrades without pinned peer requirements.
