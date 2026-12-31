@@ -159,7 +159,10 @@ export function refreshConfiguration(
   state.configuration = configuration;
   state.configurationLoaded = true;
   for (const warning of warnings) {
-    ctx.ui.notify(`pi-session-snapshot: ${warning}`, "warning");
+    ctx.ui.notify(
+      `pi-session-snapshot: ${warning[0].toUpperCase()}${warning.slice(1)}`,
+      "warning",
+    );
   }
   return configuration;
 }
@@ -204,7 +207,7 @@ export function formatPermissionStatus(action: AgentAction): string {
   const permission = resolvePermission(action);
   const state = getPermissionState();
   const configured = state.configuration[action] ? "allowed" : "denied";
-  return `${action}: ${permission.allowed ? "allowed" : "denied"} (${permission.source}; configuration baseline ${configured})`;
+  return `${action}: ${permission.allowed ? "Allowed" : "Denied"} (${permission.source}; configuration baseline ${configured})`;
 }
 
 export function permissionGuidance(action: AgentAction): string {

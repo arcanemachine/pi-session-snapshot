@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4
+
+- Start warnings about settings and the agent permissions in `/snapshot agent` with a capital letter after their label.
+
 ## 0.2.3
 
 - Trim snapshot tool and parameter descriptions to reduce injected prompt size.

@@ -327,8 +327,8 @@ describe("agent permission command", () => {
     await handler("agent restore deny", context as never);
     expect(getOverride("restore")).toBe(false);
     await handler("agent status", context as never);
-    expect(notifications.at(-1)?.message).toContain("save: allowed");
-    expect(notifications.at(-1)?.message).toContain("restore: denied");
+    expect(notifications.at(-1)?.message).toContain("save: Allowed");
+    expect(notifications.at(-1)?.message).toContain("restore: Denied");
     await handler("agent all reset", context as never);
     expect(getOverride("save")).toBeNull();
     expect(getOverride("restore")).toBeNull();

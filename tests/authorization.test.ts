@@ -98,7 +98,7 @@ describe("refreshConfiguration", () => {
         }),
       ).toEqual({ save: false, restore: false });
       expect(notifications.join("\n")).toContain(
-        "could not read global settings",
+        "Could not read global settings",
       );
     } finally {
       if (previousAgentDir === undefined)
@@ -129,7 +129,7 @@ describe("process-local permission overrides", () => {
   it("formats the effective status", () => {
     setOverride("restore", true);
     expect(formatPermissionStatus("restore")).toContain(
-      "restore: allowed (override",
+      "restore: Allowed (override",
     );
   });
 });
