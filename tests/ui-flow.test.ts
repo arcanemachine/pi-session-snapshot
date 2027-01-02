@@ -334,6 +334,25 @@ describe("delete flow", () => {
   });
 });
 
+describe("delete flow with a name", () => {
+  it("stops after No instead of opening the list", async () => {
+    const { paths, flowCtx, session } = setupSessionAndPaths();
+    coreSaveSnapshot({
+      snapshotDir: paths.snapshotDir,
+      name: "baseline",
+      sourceSessionFile: session.getSessionFile()!,
+      leafId: session.getLeafId()!,
+    });
+    const ui = new FakeUI({ deletes: [false] });
+
+    await runDeleteFlow(flowCtx, paths, ui, "baseline", false);
+
+    expect(ui.deleteCalls).toEqual(["baseline"]);
+    expect(ui.pickCalls).toEqual([]);
+    expect(existsSync(join(paths.snapshotDir, "baseline.jsonl"))).toBe(true);
+  });
+});
+
 describe("interactive menu load lifecycle", () => {
   it("stops after a successful load so it never reuses the stale pre-replacement command ctx", async () => {
     const { paths, flowCtx, session } = setupSessionAndPaths();

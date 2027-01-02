@@ -364,6 +364,8 @@ export async function runDeleteFlow(
 
     const confirmed = await ui.confirmDelete(targetName);
     if (!confirmed) {
+      // Back to the list, unless the user named the snapshot in the command.
+      if (suppliedName !== undefined) return;
       continue;
     }
     try {

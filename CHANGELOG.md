@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 - 2027-01-01
+
+- Stop after **No** in `/snapshot delete <name>`, instead of opening the list of all snapshots.
+
 ## 0.2.4
 
 - Start warnings about settings and the agent permissions in `/snapshot agent` with a capital letter after their label.

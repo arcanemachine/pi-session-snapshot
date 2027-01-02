@@ -1,4 +1,4 @@
-import { mkdtemp, writeFile } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -101,6 +101,7 @@ describe("refreshConfiguration", () => {
         "Could not read global settings",
       );
     } finally {
+      await rm(agentDir, { recursive: true, force: true });
       if (previousAgentDir === undefined)
         delete process.env.PI_CODING_AGENT_DIR;
       else process.env.PI_CODING_AGENT_DIR = previousAgentDir;
